@@ -1,0 +1,95 @@
+import { EventLocation } from '../types';
+
+export const eventLocations: EventLocation[] = [
+  {
+    id: '1',
+    name: 'Grand Convention Hall',
+    city: 'Hyderabad',
+    image: 'https://picsum.photos/seed/convention-hall/600/300',
+    price: 75000,
+    accommodation: true,
+    capacity: 1000,
+    description:
+      'A premier convention center in the heart of Hyderabad with state-of-the-art AV systems, multiple breakout rooms, and a dedicated catering team. Perfect for large corporate conferences and gala dinners.',
+    latitude: 17.385,
+    longitude: 78.4867,
+  },
+  {
+    id: '2',
+    name: 'Lake View Resort',
+    city: 'Bangalore',
+    image: 'https://picsum.photos/seed/lake-resort/600/300',
+    price: 120000,
+    accommodation: true,
+    capacity: 500,
+    description:
+      'Set on the tranquil banks of Ulsoor Lake, this resort offers stunning waterfront views, spacious lawns for outdoor events, and luxurious in-house accommodation for up to 200 guests.',
+    latitude: 12.9716,
+    longitude: 77.5946,
+  },
+  {
+    id: '3',
+    name: 'City Event Center',
+    city: 'Mumbai',
+    image: 'https://picsum.photos/seed/city-event/600/300',
+    price: 95000,
+    accommodation: false,
+    capacity: 800,
+    description:
+      'Located in Bandra-Kurla Complex, this modern event center boasts high-speed connectivity, a 4K LED stage wall, and modular hall configurations to suit seminars, product launches, and exhibitions.',
+    latitude: 19.076,
+    longitude: 72.8777,
+  },
+  {
+    id: '4',
+    name: 'Garden Party Lawn',
+    city: 'Pune',
+    image: 'https://picsum.photos/seed/garden-lawn/600/300',
+    price: 40000,
+    accommodation: false,
+    capacity: 300,
+    description:
+      'A lush open-air venue spread across 2 acres in Koregaon Park. Ideal for intimate weddings, birthday parties, and evening receptions with in-house décor and catering options.',
+    latitude: 18.5204,
+    longitude: 73.8567,
+  },
+  {
+    id: '5',
+    name: 'Royal Banquet Hall',
+    city: 'Delhi',
+    image: 'https://picsum.photos/seed/royal-banquet/600/300',
+    price: 110000,
+    accommodation: true,
+    capacity: 1200,
+    description:
+      'An opulent heritage-inspired banquet hall near Connaught Place featuring grand chandeliers, a built-in stage, and premium in-house catering. Suitable for high-profile corporate and social events.',
+    latitude: 28.6139,
+    longitude: 77.209,
+  },
+  {
+    id: '6',
+    name: 'Marina Beach Arena',
+    city: 'Chennai',
+    image: 'https://picsum.photos/seed/marina-arena/600/300',
+    price: 55000,
+    accommodation: false,
+    capacity: 600,
+    description:
+      'A beachside open venue offering uninterrupted sea views. Equipped with weatherproof lighting, sound systems, and a permanent stage, it is a unique choice for concerts and cultural festivals.',
+    latitude: 13.0827,
+    longitude: 80.2707,
+  },
+  {
+    id: '7',
+    name: 'Pink City Pavilion',
+    city: 'Jaipur',
+    image: 'https://picsum.photos/seed/pink-city/600/300',
+    price: 65000,
+    accommodation: true,
+    capacity: 700,
+    description:
+      'A Rajasthani-themed event pavilion surrounded by manicured lawns and fort-style architecture. Offers heritage décor packages, elephant greetings, and folk entertainment for immersive cultural events.',
+    latitude: 26.9124,
+    longitude: 75.7873,
+  },
+];

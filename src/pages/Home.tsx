@@ -49,6 +49,11 @@ const Home: React.FC = () => {
                   <strong>{event.title}</strong>
                   <p>{event.description}</p>
                   <span className="event-date">{event.date}</span>
+                  {event.locationName && (
+                    <span className="event-location-tag">
+                      {event.locationName}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -69,6 +74,11 @@ const Home: React.FC = () => {
                   <strong>{event.title}</strong>
                   <p>{event.description}</p>
                   <span className="event-date">{event.date}</span>
+                  {event.locationName && (
+                    <span className="event-location-tag">
+                      {event.locationName}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

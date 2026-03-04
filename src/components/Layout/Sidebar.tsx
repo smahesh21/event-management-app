@@ -21,6 +21,9 @@ const Sidebar: React.FC = () => {
             <NavLink to="/events">Events</NavLink>
           </li>
           <li>
+            <NavLink to="/locations">Locations</NavLink>
+          </li>
+          <li>
             <NavLink to="/users">Users</NavLink>
           </li>
           <li>

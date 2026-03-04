@@ -5,6 +5,7 @@ import Signup from "./pages/Signup";
 import Home from "./pages/Home";
 import Events from "./pages/Events";
 import Users from "./pages/Users";
+import LocationSelectionPage from "./pages/LocationSelectionPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PageOne from "./pages/PageOne";
 import PageTwo from "./pages/PageTwo";
@@ -40,6 +41,15 @@ const App: React.FC = () => {
           element={
             <ProtectedRoute>
               <Users />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/locations"
+          element={
+            <ProtectedRoute>
+              <LocationSelectionPage />
             </ProtectedRoute>
           }
         />

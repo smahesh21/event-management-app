@@ -1,0 +1,669 @@
+/* =========================================
+   RESET & BASE
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+a {
+  color: #3498db;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   LAYOUT
+   ========================================= */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-container {
+  display: flex;
+  flex: 1;
+}
+
+.content {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-y: auto;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  height: 62px;
+  background-color: #1a2535;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.header-logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+.header-user {
+  font-size: 13px;
+  color: #a0aec0;
+  font-style: italic;
+}
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+.sidebar {
+  width: 220px;
+  background-color: #243447;
+  flex-shrink: 0;
+  padding-top: 10px;
+}
+
+.sidebar-nav {
+  list-style: none;
+}
+
+.sidebar-nav li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-nav a {
+  display: block;
+  padding: 14px 22px;
+  color: #b2bec3;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sidebar-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  text-decoration: none;
+}
+
+.sidebar-nav a.active {
+  background-color: #3498db;
+  color: #fff;
+  font-weight: 600;
+}
+
+.logout-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 22px;
+  background: none;
+  border: none;
+  color: #e17055;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ff7675;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer {
+  background-color: #1a2535;
+  color: #718096;
+  text-align: center;
+  padding: 14px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   HONEYPOT FIELD
+   ========================================= */
+/*
+ * The honeypot field must be invisible to humans but NOT hidden via
+ * `display:none` or `visibility:hidden` — smart bots skip those.
+ *
+ * Instead, we move it completely off-screen using absolute positioning.
+ * It still exists in the DOM, bots can still find it and fill it,
+ * but real users will never see or interact with it.
+ *
+ * `opacity: 0`        — fully transparent
+ * `position: absolute` + `left: -9999px` — off-screen, out of layout flow
+ * `height: 0`         — takes no vertical space
+ * `overflow: hidden`  — ensures no accidental scrollbars or layout bleed
+ */
+.honeypot-field {
+  opacity: 0;
+  position: absolute;
+  left: -9999px;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none; /* Prevents any accidental mouse interaction */
+}
+
+/* =========================================
+   AUTH PAGES
+   ========================================= */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a2535 0%, #3498db 100%);
+  padding: 20px;
+}
+
+.auth-card {
+  background: #fff;
+  padding: 42px 40px;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card h2 {
+  margin-bottom: 26px;
+  color: #1a2535;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.auth-link {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+}
+
+/* =========================================
+   FORMS
+   ========================================= */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid #d1d9e0;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #333;
+  background-color: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* Event form container */
+.event-form {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.event-form h3 {
+  margin-bottom: 20px;
+  color: #1a2535;
+  font-size: 17px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* =========================================
+   MESSAGES
+   ========================================= */
+.error {
+  color: #c0392b;
+  background: #fdf0ee;
+  border: 1px solid #e74c3c;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.success {
+  color: #1e8449;
+  background: #eafaf1;
+  border: 1px solid #2ecc71;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  white-space: nowrap;
+  font-family: inherit;
+  text-decoration: none;
+}
+
+.btn:hover {
+  opacity: 0.88;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background-color: #3498db;
+  color: #fff;
+}
+
+.btn-secondary {
+  background-color: #95a5a6;
+  color: #fff;
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 5px 13px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+
+.btn-full {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.btn-active {
+  background-color: #1a2535;
+  color: #fff;
+}
+
+.btn-page {
+  background-color: #fff;
+  color: #333;
+  border: 1px solid #d1d9e0;
+}
+
+.btn-page:hover {
+  background-color: #f0f2f5;
+}
+
+/* =========================================
+   PAGE HEADER
+   ========================================= */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+h2 {
+  color: #1a2535;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   TABLE
+   ========================================= */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.table th {
+  background-color: #1a2535;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 13px 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #444;
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid #f0f2f5;
+  transition: background 0.15s;
+}
+
+.table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.empty-cell {
+  text-align: center;
+  color: #aaa;
+  padding: 32px 16px !important;
+  font-style: italic;
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* =========================================
+   PAGINATION
+   ========================================= */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pagination-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: #666;
+}
+
+.pagination-info label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #444;
+}
+
+.pagination-info select {
+  padding: 5px 8px;
+  border: 1.5px solid #d1d9e0;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   HOME PAGE
+   ========================================= */
+.stats-bar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 120px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-top: 4px solid #3498db;
+}
+
+.stat-upcoming {
+  border-top-color: #f39c12;
+}
+
+.stat-completed {
+  border-top-color: #2ecc71;
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a2535;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #888;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-top: 2px;
+}
+
+.home-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .home-sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-section {
+  background: #fff;
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a2535;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f2f5;
+}
+
+.upcoming-title {
+  border-bottom-color: #f39c12;
+}
+
+.completed-title {
+  border-bottom-color: #2ecc71;
+}
+
+.badge {
+  background-color: #3498db;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 1px 8px;
+  margin-left: auto;
+}
+
+.event-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-card {
+  padding: 12px 14px;
+  border: 1px solid #e8ecef;
+  border-left: 4px solid #3498db;
+  border-radius: 7px;
+  background-color: #fafcff;
+  transition: transform 0.1s;
+}
+
+.event-card:hover {
+  transform: translateX(2px);
+}
+
+.event-card.completed {
+  border-left-color: #95a5a6;
+  background-color: #f9f9f9;
+  opacity: 0.8;
+}
+
+.event-card strong {
+  display: block;
+  font-size: 14px;
+  color: #1a2535;
+  margin-bottom: 4px;
+}
+
+.event-card p {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.event-date {
+  display: inline-block;
+  font-size: 11px;
+  color: #3498db;
+  background: #eaf4fb;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.empty-msg {
+  color: #aaa;
+  font-style: italic;
+  font-size: 13px;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* =========================================
+   USERS PAGE — BADGES
+   ========================================= */
+.badge-count {
+  display: inline-block;
+  background-color: #e8ecef;
+  color: #555;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 2px 10px;
+  min-width: 28px;
+  text-align: center;
+}
+
+.badge-upcoming {
+  background-color: #fef3cd;
+  color: #856404;
+}
+
+.badge-completed {
+  background-color: #d4edda;
+  color: #155724;
+}
